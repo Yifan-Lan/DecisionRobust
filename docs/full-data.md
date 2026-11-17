@@ -25,3 +25,6 @@ Full uses the same nine native fields. Keep the complete request and score only 
 No full performance or new inference is included. Published aggregate results retain their v1.2.0 evaluations; the six modified curated inputs have not been re-evaluated. The current evaluation CLI loads v1.3.0 inputs, so future submissions should report the pinned revision and may differ from these historical scores. [Evaluation scope](https://huggingface.co/datasets/yflantmy/DecisionRobust/blob/main/results/evaluation_scope.json).
 
 **Results update — 2026-10-26:** Five additional model configurations now cover current v1.3.0 curated inputs, including the six GUI updates. Older rows retain their historical scope; no full-pool results are published. [Details](model-update-20261026.md).
+
+
+**Results update — 2026-11-17:** Twelve additional configurations use v1.3.0 curated; nine cover text and images, while Sieve, Bielik and Microsoft Decision-1 cover text only. Now 73 text / 48 image configurations. Older rows retain their documented evaluation scope; no full-pool results. [Results and inference settings](model-update-20261117.md).

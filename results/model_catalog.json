@@ -791,5 +791,194 @@
     ],
     "standalone_adapter": null,
     "note": "Runtime/settings and evaluation scope are recorded in pinned public model_details.json; this entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "liquid11",
+    "name": "Liquid d1.1 API",
+    "checkpoint_bindings": [],
+    "standalone_adapter": null,
+    "parameter_size": "Not disclosed",
+    "configuration_group": "liquid_d1",
+    "configuration_label": "Hosted d1.1 alias",
+    "evaluation_date": "2026-11-16",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "liquid2",
+    "name": "Liquid d1-2B",
+    "checkpoint_bindings": [
+      {
+        "repository": "LiquidAI/d1-2B",
+        "revision": "a6bce774e6dde338dcc3036ceb5d91f78bf4c19e"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "2B",
+    "configuration_group": "liquid_d1",
+    "configuration_label": "Native BF16 · mean Score",
+    "evaluation_date": "2026-11-16",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "glide27",
+    "name": "GLiDE-27B",
+    "checkpoint_bindings": [
+      {
+        "repository": "fastino/GLiDE-27B",
+        "revision": "4d32743ae96b74f0116f050d37742bbd43c04e7d"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "27B",
+    "configuration_group": "glide",
+    "configuration_label": "Native BF16 · joint requests",
+    "evaluation_date": "2026-11-16",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "d3ultra",
+    "name": "d3-ultra-27B",
+    "checkpoint_bindings": [
+      {
+        "repository": "vllm-sr/d3-ultra",
+        "revision": "ccdcfa611649a59e095e0b5e1732a15cedafadd6"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "27B",
+    "configuration_group": "d3",
+    "configuration_label": "Native BF16 · ultra checkpoint",
+    "evaluation_date": "2026-11-16",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "clef27",
+    "name": "Clef-27B",
+    "checkpoint_bindings": [
+      {
+        "repository": "Cloudflare/clef",
+        "revision": "171287b2571042abec9e7b99752aee58216b0ed0"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "27B",
+    "configuration_group": "clef",
+    "configuration_label": "Native BF16 · complete requests",
+    "evaluation_date": "2026-11-16",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "karpo12",
+    "name": "Karpo Decision-12B",
+    "checkpoint_bindings": [
+      {
+        "repository": "MachinePulseAI/karpo-decision-12B",
+        "revision": "664640316919ce368750b3e16cc263e927ac6e2b"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "12B",
+    "configuration_group": "karpo",
+    "configuration_label": "Native BF16",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "sieve31",
+    "name": "Sieve-31B-v3",
+    "checkpoint_bindings": [
+      {
+        "repository": "sthanika-ai/Sieve-31B-v3",
+        "revision": "8fcee858f7f20a50bfa3c8f984c22adb3cbb46a2"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "31B",
+    "configuration_group": "sieve",
+    "configuration_label": "Native BF16 · calibrated two-order serving · text only",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "mammoth27",
+    "name": "Mammoth-1-27B",
+    "checkpoint_bindings": [
+      {
+        "repository": "baselabs/mammoth-1",
+        "revision": "61cec44c281c693992e3d6ebeb44dd3402dfa186"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "27B",
+    "configuration_group": "mammoth",
+    "configuration_label": "BF16 · multimodal block-mask adapter extension",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "bielik11",
+    "name": "Bielik-One-11B-v3.1-r1",
+    "checkpoint_bindings": [
+      {
+        "repository": "speakleash/Bielik-One-11B-v3.1-r1",
+        "revision": "75a2d83890e3c68bf7fac2fe5bbe2bff6372036c"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "11B",
+    "configuration_group": "bielik",
+    "configuration_label": "BF16 · Transformers backend · native frontend · text only",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "xor26",
+    "name": "Xor-26B-A4B v1.2",
+    "checkpoint_bindings": [
+      {
+        "repository": "juspay/Xor-26B-A4B",
+        "revision": "e4d0e99442def315d0c8fc9430cfd78367be6466"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "26B total / 4B active",
+    "configuration_group": "xor",
+    "configuration_label": "BF16 · Transformers backend · two-order Choice",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "microsoft_decision1",
+    "name": "Microsoft Decision-1 v1 (Azure)",
+    "checkpoint_bindings": [],
+    "standalone_adapter": null,
+    "parameter_size": "Not disclosed",
+    "configuration_group": "microsoft_decision",
+    "configuration_label": "Azure GlobalStandard · version 1 · text only",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "gemini_decision1",
+    "name": "Gemini Decision-1 API",
+    "checkpoint_bindings": [],
+    "standalone_adapter": null,
+    "parameter_size": "Not disclosed",
+    "configuration_group": "gemini_decision",
+    "configuration_label": "Hosted alias · native decisions API",
+    "evaluation_date": "2026-11-17",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
   }
 ]
