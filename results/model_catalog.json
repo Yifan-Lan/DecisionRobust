@@ -980,5 +980,56 @@
     "evaluation_date": "2026-11-17",
     "evaluated_data_version": "1.3.0",
     "note": "Evaluation runtime/settings are recorded in pinned public model_details.json; this catalog entry does not imply a bundled standalone adapter."
+  },
+  {
+    "id": "tdecision9",
+    "name": "T-Decision-1-9B",
+    "checkpoint_bindings": [
+      {
+        "repository": "t-tech/T-Decision-1-9B",
+        "revision": "a034d52dd1010cdbb832b83f3d8e8332d4025b38"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "9B",
+    "configuration_group": "tdecision",
+    "configuration_label": "BF16 · native TDecisionClient · SGLang 0.5.22",
+    "evaluation_date": "2026-12-02",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation settings are recorded in pinned public model_details.json; no bundled standalone adapter is implied."
+  },
+  {
+    "id": "knowline12",
+    "name": "KnowLine-12B-Gen1",
+    "checkpoint_bindings": [
+      {
+        "repository": "PelaAI/KnowLine-12B-Gen1",
+        "revision": "f26fbc2d64092bb2f8caaedbec243172bb3e908f"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "12B",
+    "configuration_group": "knowline",
+    "configuration_label": "BF16 · default read-twice · calibrated Score",
+    "evaluation_date": "2026-12-02",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation settings are recorded in pinned public model_details.json; no bundled standalone adapter is implied."
+  },
+  {
+    "id": "gs1_9",
+    "name": "GS1-9B",
+    "checkpoint_bindings": [
+      {
+        "repository": "bigai/GS1-9B",
+        "revision": "76c52a519d9810749a5a5b109669fca350007924"
+      }
+    ],
+    "standalone_adapter": null,
+    "parameter_size": "9B",
+    "configuration_group": "gs1",
+    "configuration_label": "BF16 compute · stored FP32 text/head · text-only reference",
+    "evaluation_date": "2026-12-02",
+    "evaluated_data_version": "1.3.0",
+    "note": "Evaluation settings are recorded in pinned public model_details.json; no bundled standalone adapter is implied."
   }
 ]

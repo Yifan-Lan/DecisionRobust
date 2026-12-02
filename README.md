@@ -16,6 +16,8 @@ This repository provides the evaluation tools for **DecisionRobust**: load the c
 
 ## Updates
 
+- **2026-12-02:** Added T-Decision-1-9B, KnowLine-12B-Gen1 and GS1-9B: now 76 text / 50 vision configurations. T-Decision and KnowLine cover all five curated suites; GS1 covers the two text suites through its native standalone interface. [Results, versions and settings](docs/model-update-20261202.md).
+
 - **2026-11-17:** Added 12 decision-model configurations: Gemini Decision-1, Microsoft Decision-1 v1, Liquid d1.1 / d1-2B, GLiDE-27B, d3-ultra-27B, Clef-27B, Karpo-12B, Sieve-31B-v3, Mammoth-1-27B, Bielik-One-11B and Xor-26B-A4B v1.2. Now 73 text / 48 vision configurations. Nine additions cover all five curated suites; three cover text only. Versions, model sizes and backend differences are recorded. [Results, versions and settings](docs/model-update-20261117.md).
 
 - **2026-10-26:** Added **d3-turbo-27B, Perplexity Decider v1.2-27B / Flash v1.2-4B, OneJev1.6-27B, and StartLux Instant-27B**. Now **61 text / 39 image configurations**. All five additions cover current v1.3.0 curated data; older rows remain unchanged. [Results, versions and settings](docs/model-update-20261026.md).
@@ -25,7 +27,7 @@ This repository provides the evaluation tools for **DecisionRobust**: load the c
 - **2026-10-16:** Added 26 model/configuration entries and JEV-1.13 image coverage. The leaderboard now includes **56 text / 34 image configurations**, with explicit model sizes, API versions and StartLux inference modes. [Results and settings](docs/model-update-20261016.md).
 - **2026-10-14:** [DecisionRobust is available on arXiv](https://arxiv.org/abs/2610.19118).
 
-[Full update history](https://huggingface.co/datasets/yflantmy/DecisionRobust/blob/main/CHANGELOG.md). Data v1.3.0 includes full pools and portable GUI identifiers; October 26 and November 17 model additions use v1.3.0 curated, while older evaluations retain their v1.2.0 scope.
+[Full update history](https://huggingface.co/datasets/yflantmy/DecisionRobust/blob/main/CHANGELOG.md). Data v1.3.0 includes full pools and portable GUI identifiers; October 26, November 17 and December 2 model additions use v1.3.0 curated, while older evaluations retain their v1.2.0 scope.
 
 ## Benchmark
 

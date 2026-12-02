@@ -28,3 +28,6 @@ No full performance or new inference is included. Published aggregate results re
 
 
 **Results update — 2026-11-17:** Twelve additional configurations use v1.3.0 curated; nine cover text and images, while Sieve, Bielik and Microsoft Decision-1 cover text only. Now 73 text / 48 image configurations. Older rows retain their documented evaluation scope; no full-pool results. [Results and inference settings](model-update-20261117.md).
+
+
+**Results update — 2026-12-02:** Added T-Decision-1-9B, KnowLine-12B-Gen1 and GS1-9B: now 76 text / 50 vision configurations. T-Decision and KnowLine cover all five curated suites; GS1 covers the two text suites through its native standalone interface. Curated only; no full-pool scores. [Settings and results](model-update-20261202.md).
