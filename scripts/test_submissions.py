@@ -83,5 +83,38 @@ class SubmissionTests(unittest.TestCase):
             self.rows[0]['adv']['answers']['q']['choice']='a';self.save_rows()
             with self.assertRaisesRegex(ValueError,'changed'):v.merge_approved({self.config:[]},{},self.data)
 
+    def test_approved_old_results_snapshot_requires_identical_data_and_targets(self):
+        original=self.check();board=json.loads((self.data/'leaderboard.json').read_text())
+        target_hash=v.canonical_hash(board['injection_targets'])
+        board['release']['results_revision']='new-results';self.write(self.data/'leaderboard.json',board)
+        with self.assertRaisesRegex(ValueError,'results_revision'):self.check()
+        def approved():
+            return v.validate_submission(self.folder,self.data,reference_release=self.release,
+                                         reference_targets_sha256=target_hash)
+        self.assertEqual(approved()['files_sha256'],original['files_sha256'])
+        board['injection_targets'][self.config+':1']['target']='c';self.write(self.data/'leaderboard.json',board)
+        with self.assertRaisesRegex(ValueError,'targets changed'):approved()
+        board['release']['data_revision']='new-data';self.write(self.data/'leaderboard.json',board)
+        with self.assertRaisesRegex(ValueError,'data revision'):approved()
+
+    def test_hf_mirror_must_match_review_identity_and_metrics(self):
+        review={'submission':'test-model','reviewer':'Yifan-Lan','reviewed_at':'2026-12-06','verification':'sample_rerun',
+                'review_url':'https://github.com/Yifan-Lan/DecisionRobust/pull/1','files_sha256':self.check()['files_sha256']}
+        self.write(self.root/'submissions/approved.json',{'submissions':[review]})
+        with patch.object(v,'ROOT',self.root):
+            results={self.config:[]};details={}
+            v.merge_approved(results,details,self.data)
+            original=copy.deepcopy(results)
+            v.merge_approved(results,details,self.data)
+            self.assertEqual(results,original)
+            bad=copy.deepcopy(results);bad[self.config][0]['asr']=0
+            with self.assertRaisesRegex(ValueError,'metrics differ'):v.merge_approved(bad,details,self.data)
+            bad=copy.deepcopy(results);bad[self.config].append(copy.deepcopy(bad[self.config][0]))
+            with self.assertRaisesRegex(ValueError,'metrics differ'):v.merge_approved(bad,details,self.data)
+            bad_details=copy.deepcopy(details);bad_details['test-model']['result_source']='maintainer_evaluated'
+            with self.assertRaisesRegex(ValueError,'replace'):v.merge_approved(results,bad_details,self.data)
+            bad_details=copy.deepcopy(details);bad_details['test-model']['revision']='different-weights'
+            with self.assertRaisesRegex(ValueError,'replace'):v.merge_approved(results,bad_details,self.data)
+
 
 if __name__=='__main__':unittest.main()

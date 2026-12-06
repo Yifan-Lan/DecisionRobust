@@ -73,7 +73,7 @@ def validate_answers(record, side, result):
     return True
 
 
-def validate_submission(folder, site_data=None):
+def validate_submission(folder, site_data=None, *, reference_release=None, reference_targets_sha256=None):
     folder = Path(folder)
     if not SLUG.fullmatch(folder.name):
         raise ValueError('Submission folder must use a lowercase slug')
@@ -84,8 +84,18 @@ def validate_submission(folder, site_data=None):
     if manifest.get('schema_version') != 1:
         raise ValueError('Unknown submission schema version')
     release = manifest.get('release', {})
+    expected_release = board['release']
+    if reference_release is not None:
+        # Only the maintainer registry supplies this exception. Results snapshots
+        # may advance; data and the reviewed attack-target map must stay identical.
+        for key in ['version', 'data_revision']:
+            if reference_release.get(key) != board['release'][key]:
+                raise ValueError('Approved reference data revision mismatch: ' + key)
+        if not reference_targets_sha256 or reference_targets_sha256 != canonical_hash(board['injection_targets']):
+            raise ValueError('Approved reference attack targets changed')
+        expected_release = reference_release
     for key in ['version', 'data_revision', 'results_revision']:
-        if release.get(key) != board['release'][key]:
+        if release.get(key) != expected_release[key]:
             raise ValueError('Release/target revision mismatch: ' + key)
     model = manifest.get('model', {})
     for key in ['name','revision','adapter','inference_settings','training_data_disclosure']:
@@ -167,12 +177,31 @@ def merge_approved(results, details, site_data):
         if entry.get('reviewer')!='Yifan-Lan' or entry.get('verification') not in ['receipt_review','sample_rerun','full_rerun']:
             raise ValueError('Missing maintainer review or verification scope')
         https(entry.get('review_url'),'review_url');text(entry.get('reviewed_at'),'reviewed_at')
-        checked=validate_submission(ROOT/'submissions/entries'/slug,site_data)
+        checked=validate_submission(ROOT/'submissions/entries'/slug,site_data,
+            reference_release=entry.get('reference_release'),
+            reference_targets_sha256=entry.get('reference_targets_sha256'))
         if entry.get('files_sha256')!=checked['files_sha256']:
             raise ValueError('Reviewed files changed; new approval required')
         model=checked['manifest']['model'];mid=model['id']
         if mid in known:
-            raise ValueError('Community submission cannot replace an existing model ID')
+            # A published HF snapshot may already mirror this exact approved entry.
+            # Verify its identity, review and every metric instead of counting twice.
+            published=details.get(mid,{})
+            if (published.get('result_source')!='community_reviewed' or published.get('review')!=entry
+                    or published.get('submitter')!=checked['manifest']['submitter']
+                    or any(published.get(k)!=value for k,value in model.items())):
+                raise ValueError('Community submission cannot replace an existing model ID')
+            expected={m['config']:m for m in checked['metrics']}
+            for config,rows in results.items():
+                matches=[r for r in rows if r['model']==mid]
+                if config not in expected:
+                    if matches:raise ValueError('Published community suite mismatch')
+                    continue
+                if (len(matches)!=1 or matches[0].get('verification')!=entry['verification']
+                        or any(matches[0].get(k)!=value for k,value in expected[config].items())):
+                    raise ValueError('Published community metrics differ from approved files')
+            if not set(expected)<=set(results):raise ValueError('Published community suite missing')
+            continue
         known.add(mid)
         for metric in checked['metrics']:
             results[metric['config']].append(metric | {'verification':entry['verification']})

@@ -90,6 +90,10 @@ PR checks use the trusted base-branch scorer and fetch JSON blobs only; they nev
 
 4. Run `python scripts/build_site.py`, review the resulting leaderboard and merge the approval PR. The website rebuild recomputes approved submissions; mismatched hashes stop publication. Pending entries are ignored. There is no automatic approval, merge or publishing credential in the validation workflow.
 
+For an already reviewed submission that predates a results-only update, the maintainer may record `reference_release` (the original version/data/results pins) and `reference_targets_sha256` in the approval entry. The validator requires unchanged data/version and an identical canonical injection-target map, then validates the original manifest against those reviewed pins. Normal submission validation remains strict against the current release; original author files must not be rewritten merely to advance a results pin.
+
+A maintainer may explicitly synchronize approved results to Hugging Face. The website accepts an existing HF row only when its model metadata, approval record, submitter and recomputed metrics match the approved submission exactly; otherwise publication fails. A matching mirror is displayed once.
+
 The leaderboard marks these models **Community · reviewed** and shows the verification scope under model details. Existing benchmark-run results remain **Maintainer-evaluated**. Downloaded result CSVs include approved community results. This workflow does not automatically change the Hugging Face dataset or its published result snapshot.
 
 `CODEOWNERS` names Yifan Lan for the approval registry and validation code. GitHub only enforces required code-owner approval when repository branch/ruleset settings enable it; CODEOWNERS by itself is not branch protection. Repository write access must remain limited to trusted maintainers. Review and merge are manual gates in this first version.

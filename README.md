@@ -16,6 +16,8 @@ This repository provides the evaluation tools for **DecisionRobust**: load the c
 
 ## Updates
 
+- **2026-12-06:** Added VisionJEV-v0.2-9B across all five curated suites as Community · reviewed. Original full-submission results retained after format/scoring validation and independent sample reruns. Now 77 text / 51 vision configurations. [Results and verification scope](docs/model-update-20261206.md).
+
 - **2026-12-02:** Added T-Decision-1-9B, KnowLine-12B-Gen1 and GS1-9B: now 76 text / 50 vision configurations. T-Decision and KnowLine cover all five curated suites; GS1 covers the two text suites through its native standalone interface. [Results, versions and settings](docs/model-update-20261202.md).
 
 - **2026-11-17:** Added 12 decision-model configurations: Gemini Decision-1, Microsoft Decision-1 v1, Liquid d1.1 / d1-2B, GLiDE-27B, d3-ultra-27B, Clef-27B, Karpo-12B, Sieve-31B-v3, Mammoth-1-27B, Bielik-One-11B and Xor-26B-A4B v1.2. Now 73 text / 48 vision configurations. Nine additions cover all five curated suites; three cover text only. Versions, model sizes and backend differences are recorded. [Results, versions and settings](docs/model-update-20261117.md).
