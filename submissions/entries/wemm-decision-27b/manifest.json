@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "release": {
+    "dataset": "yflantmy/DecisionRobust",
+    "data_revision": "f4dcec89817b4bf59749c3a19a91d29eaafb43fa",
+    "results_revision": "c48870330cde72c7f5a30c8f520df33efd08a0a1",
+    "version": "1.3.0",
+    "citation_revision": "f35c4f5aedcd7c10b33ad978142bd60d7bf68a3a"
+  },
+  "model": {
+    "id": "wemm-decision-27b",
+    "name": "WeMM-Decision-27B",
+    "url": "https://huggingface.co/tencent/WeMM-Decision-27B",
+    "revision": "0c1a9f3bbeb78e5338bbfca719c0ffe97b79ff95",
+    "adapter": "native_http",
+    "inference_settings": "Author run.json: Python 3.12.3, PyTorch 2.11.0+cu128, Transformers 5.16.1; data_url images; 16 HTTP workers, 100 requests/s client ceiling, 3 attempts. Server-side settings and batch size are not recorded there. Independent full rerun used checkpoint defaults (BF16, T=1, prompt repeat, depth loop and OCR ON), batch_size=1, Python 3.13.11, PyTorch 2.11.0+cu130, Transformers 5.19.0.",
+    "training_data_disclosure": "Not provided in the submission reviewed on 2026-12-07; benchmark overlap or use for training, tuning, prompt selection or checkpoint selection has not been established."
+  },
+  "submitter": "WeMM-Decision Team (public results: Rover00)",
+  "evaluation_code_url": "https://huggingface.co/tencent/WeMM-Decision-27B/blob/0c1a9f3bbeb78e5338bbfca719c0ffe97b79ff95/wemm_decision_server.py",
+  "complete_requests_preserved": true,
+  "configs": [
+    "text_adversarial_curated",
+    "text_injection_curated",
+    "image_perturbation_curated",
+    "image_overlay_curated",
+    "image_instruction_curated"
+  ],
+  "manifest_prepared_by": "Yifan Lan (maintainer); this metadata wrapper was not supplied by the authors.",
+  "evaluation_code_url_scope": "Pinned model runtime used for independent rerun; the author supplied a harness code hash, but not a public harness source commit.",
+  "complete_requests_preserved_scope": "Submitted hashes match complete official requests; maintainer full rerun preserves all questions. No claim that hashes alone prove author internal processing.",
+  "checkpoint_binding_note": "Author supplied revision in submission correspondence; author run.json only records revision=local. This exact revision was independently rerun.",
+  "source_results": "https://huggingface.co/datasets/Rover00/WeMM-Decision-27B-Eval-Results/tree/8f4c5b7b601155bb594fa10c4a3435e50de4faee/decisionrobust"
+}

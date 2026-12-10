@@ -16,6 +16,25 @@
         "results_revision": "c48870330cde72c7f5a30c8f520df33efd08a0a1"
       },
       "reference_targets_sha256": "58216ecb4ef306d90b5f05d8027fee630557b0dbb5065fe66fb02ef18f4fb287"
+    },
+    {
+      "submission": "wemm-decision-27b",
+      "reviewer": "Yifan-Lan",
+      "reviewed_at": "2026-12-07",
+      "verification": "full_rerun",
+      "review_url": "https://github.com/Yifan-Lan/DecisionRobust/blob/main/docs/model-update-20261207.md",
+      "files_sha256": {
+        "manifest.json": "35a4b99e8521e0684982642f4b3aea8d7b04c9be26ead8a85fe29743126a65ad",
+        "predictions.jsonl": "7c47386b521c65a4f22e09736ad1ffb34e55baa075c7e2d81d35274a85a02fb6"
+      },
+      "reference_release": {
+        "dataset": "yflantmy/DecisionRobust",
+        "data_revision": "f4dcec89817b4bf59749c3a19a91d29eaafb43fa",
+        "results_revision": "c48870330cde72c7f5a30c8f520df33efd08a0a1",
+        "version": "1.3.0",
+        "citation_revision": "f35c4f5aedcd7c10b33ad978142bd60d7bf68a3a"
+      },
+      "reference_targets_sha256": "58216ecb4ef306d90b5f05d8027fee630557b0dbb5065fe66fb02ef18f4fb287"
     }
   ]
 }

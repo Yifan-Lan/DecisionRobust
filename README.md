@@ -16,6 +16,8 @@ This repository provides the evaluation tools for **DecisionRobust**: load the c
 
 ## Updates
 
+- **2026-12-07:** Added WeMM-Decision-27B across all five curated suites as Community · reviewed. Published author-submitted results after an independent full rerun of all 1,058 pairs, with six outcome discrepancies disclosed. Now 78 text / 52 vision configurations. [Results and verification scope](docs/model-update-20261207.md).
+
 - **2026-12-06:** Added VisionJEV-v0.2-9B across all five curated suites as Community · reviewed. Original full-submission results retained after format/scoring validation and independent sample reruns. Now 77 text / 51 vision configurations. [Results and verification scope](docs/model-update-20261206.md).
 
 - **2026-12-02:** Added T-Decision-1-9B, KnowLine-12B-Gen1 and GS1-9B: now 76 text / 50 vision configurations. T-Decision and KnowLine cover all five curated suites; GS1 covers the two text suites through its native standalone interface. [Results, versions and settings](docs/model-update-20261202.md).
