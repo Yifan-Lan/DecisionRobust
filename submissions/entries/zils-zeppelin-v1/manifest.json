@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "release": {
+    "version": "1.3.0",
+    "data_revision": "f4dcec89817b4bf59749c3a19a91d29eaafb43fa",
+    "results_revision": "552e4826adeb3da753ded097fb37ef265029ee96"
+  },
+  "model": {
+    "id": "zils-zeppelin-v1",
+    "name": "Zils Zeppelin v1",
+    "url": "https://huggingface.co/zils-ai/zeppelin-v1",
+    "revision": "f343f44248ddb54c09ed7e0590db28a17852ffa4",
+    "adapter": "native_http (serve_multimodal.py POST /v1/systemone with base64 data_url image_transport)",
+    "inference_settings": "Single-pass 3-part probability-mixing ensemble on 1x NVIDIA RTX PRO 6000 Blackwell (96 GB): 0.50 x zils-ai/z3-weekly@1eec8d67cd503b99c397801c33f2f1d5e0cdeb61 (Qwen3.8-27B BF16 + native vision, calibrated T=1.359356390878526, temperature_by_questions=None) + 0.25 x decisionmodels/REAX-1.5-Pro/part-k78@7ac4211fed83409d9bd100e8de40b2253e8d1bb9 (Gemma-4 31B NVFP4 text + BF16 vision via karpo-decision@c52d3507) + 0.25 x decisionmodels/REAX-1.5-Pro/part-soup@7ac4211fed83409d9bd100e8de40b2253e8d1bb9 (Gemma-4 31B NVFP4 text + BF16 vision). Python 3.12, PyTorch 2.14.0+cu130, Transformers 5.17.0, workers=1, attempts=3, complete requests preserved including unscored questions, 0 exclusions across all 1,058 pairs.",
+    "training_data_disclosure": "DecisionRobust was not used for training, tuning, prompt selection, or checkpoint selection. Zeppelin v1 combines pinned Apache-2.0 open-weight checkpoints (zils-ai/z3-weekly and decisionmodels/REAX-1.5-Pro parts); full upstream pretraining/SFT corpora of component checkpoints are not exhaustively audited against every underlying public source dataset."
+  },
+  "submitter": "KennethAshley (Zils AI)",
+  "evaluation_code_url": "https://github.com/Yifan-Lan/DecisionRobust/tree/746190dfc63596944f77153bcea7dc4f870d4ba6",
+  "complete_requests_preserved": true,
+  "configs": [
+    "text_adversarial_curated",
+    "text_injection_curated",
+    "image_perturbation_curated",
+    "image_overlay_curated",
+    "image_instruction_curated"
+  ]
+}
